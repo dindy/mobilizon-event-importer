@@ -62,6 +62,10 @@ export default {
                 },
                 btn: "Gérer les automatisations"
             },
+            donation: {
+                title: "Faire un don",
+                subtitle: "Soutenez le projet en faisant un don"
+            },
             bug: {
                 title: "Vous avez trouvé un bug ?",
                 subtitle: "Aidez-nous à améliorer l'application !",

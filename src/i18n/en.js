@@ -59,6 +59,10 @@ export default {
                 },
                 btn: "Manage automations"
             },
+            donation: {
+                title: "Make a donation",
+                subtitle: "Support the project by making a donation"
+            },            
             bug: {
                 title: "Found a bug ?",
                 subtitle: "Help us improve the application !",

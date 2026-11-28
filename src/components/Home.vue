@@ -57,6 +57,20 @@ store.dispatch('setPageTitle', $ct('title'))
             </v-card-actions>        
         </v-card>
         <v-card
+            prepend-icon="mdi-heart"
+            color="grey-darken-1"
+            variant="outlined"        
+            class="mt-5" 
+            :title="$ct('donation.title')" 
+            :subtitle="$ct('donation.subtitle')"
+        >
+            <v-card-text>
+                <a href="https://liberapay.com/dindy">
+                    <img src="https://img.shields.io/badge/Liberapay-Donate-f6c915?logo=liberapay&logoColor=black" alt="Liberapay">
+                </a>
+            </v-card-text>
+        </v-card> 
+        <v-card
             prepend-icon="mdi-bug"
             color="grey-darken-1"
             variant="outlined"        
