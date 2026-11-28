@@ -37,6 +37,13 @@ const submit = async action => {
 
     event.value.isDraft = action === 'submitAsDraft'
 
+    const { valid } = await form.value.validate()
+
+    if (!valid) {
+        store.dispatch('createErrorFromText', $ct('formErrors'))
+        return
+    }
+
     const banner = getSelectedBanner()
     const data = {
         draft: event.value.isDraft,
@@ -53,11 +60,11 @@ const submit = async action => {
         showEndTime: event.value.showEndTime
     }
 
-    const { valid } = await form.value.validate()
-
-    if (!valid) {
-        store.dispatch('createErrorFromText', $ct('formErrors'))
-        return
+    // When showEndTime is false, the form can be valid even if the end time is before the start time but Mobilizon will reject it, so we adjust the end time to be at least one hour after the start time.
+    if (data.endDate && new Date(data.endDate) <= new Date(data.startDate)) {
+        const startDate = new Date(data.startDate)
+        startDate.setHours(startDate.getHours() + 1)
+        data.endDate = startDate.toJSON()
     }
 
     await store.dispatch('saveMobilizonEvent', data)
