@@ -48,7 +48,9 @@ const submit = async action => {
         url: event.value.url,
         physicalAddress: { ...event.value.physicalAddress, geom: event.value.longitude ? `${event.value.longitude};${event.value.latitude}` : null },
         category: event.value.selectedCategory,
-        ticketsUrl: event.value.ticketsUrl
+        ticketsUrl: event.value.ticketsUrl,
+        showStartTime: event.value.showStartTime,
+        showEndTime: event.value.showEndTime
     }
 
     const { valid } = await form.value.validate()
@@ -124,8 +126,10 @@ const event = ref({
     selectedCategory: null,
     startDate: null,
     startTime: null,
+    showStartTime: true,
     endDate: null,
     endTime: null,
+    showEndTime: true,
     hasEndDate: null,
     uploadedBannerTooBig: null,
     physicalAddress: {
@@ -180,8 +184,10 @@ if (saved) {
     }
     event.value.startDate = timestampToDate(startTimestamp)
     event.value.startTime = timestampToTime(startTimestamp)
+    event.value.showStartTime = event.value.startTime !== null
     event.value.endDate = timestampToDate(endTimestamp)
-    event.value.endTime = timestampToTime(endTimestamp)    
+    event.value.endTime = timestampToTime(endTimestamp)
+    event.value.showEndTime = event.value.endTime !== null    
     event.value.hasEndDate = endTimestamp ? true : false    
     if (hosts && hosts.length > 0) {
         if (hosts.length == 1) {
@@ -216,17 +222,32 @@ const useFoundAddress = (address) => {
             :closable="true"
         ></v-alert> 
 
-        <h1 class="text-subtitle-2 mb-3">{{ $ct('dateAndTime') }}</h1>
+        <h1 class="text-subtitle-2 mb-3">{{ $ct('dateAndTimeStart') }}</h1>
         
-        <v-text-field :rules="[rules.notEmpty]" class="required" required :label="$ct('startDate')" id="start-date" type="date" v-model="event.startDate" />
+        <v-row>
+            <v-col cols="12" sm="6">
+                <v-text-field :rules="[rules.notEmpty]" class="required" required :label="$ct('startDate')" id="start-date" type="date" v-model="event.startDate" />
+            </v-col>
+            <v-col cols="12" sm="6">
+                <v-text-field v-if="event.showStartTime" :rules="[rules.notEmpty]" class="required" required :label="$ct('startTime')" id="start-time" type="time" v-model="event.startTime" />
+            </v-col>
+        </v-row>
+        <v-checkbox :label="$ct('showStartTime')" v-model="event.showStartTime" id="show-start-time"></v-checkbox>
         
-        <v-text-field :rules="[rules.notEmpty]" class="required" required :label="$ct('startTime')" id="start-time" type="time" v-model="event.startTime" />
-        
+        <h1 class="text-subtitle-2 mb-3">{{ $ct('dateAndTimeEnd') }}</h1>
+
         <v-checkbox :label="$ct('hasEndDate')" v-model="event.hasEndDate" id="has-end-date"></v-checkbox>
 
         <div v-if="event.hasEndDate">
-            <v-text-field :rules="[rules.maxEndDate]" :label="$ct('endDate')" id="end-date" type="date" v-model="event.endDate"  />            
-            <v-text-field :rules="[rules.maxEndTime]" :label="$ct('endTime')" id="end-time" type="time" v-model="event.endTime"  />    
+            <v-row>
+                <v-col cols="12" sm="6">
+                    <v-text-field :rules="[rules.maxEndDate]" :label="$ct('endDate')" id="end-date" type="date" v-model="event.endDate"  />
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <v-text-field v-if="event.showEndTime" :rules="[rules.maxEndTime]" :label="$ct('endTime')" id="end-time" type="time" v-model="event.endTime"  />
+                </v-col>
+            </v-row>
+            <v-checkbox :label="$ct('showEndTime')" v-model="event.showEndTime" id="show-end-time"></v-checkbox>
         </div>
 
         <h1 class="text-subtitle-2 mb-3">{{ $ct('headerImage') }}</h1>

@@ -601,8 +601,8 @@ export class MobilizonApi {
             category: event.category ? event.category.toUpperCase() : null,
             physicalAddress: event.physicalAddress,
             options: {
-                showStartTime: true,
-                showEndTime: event.endDate ? true : false,
+                showStartTime: event.showStartTime,
+                showEndTime: event.endDate ? event.showEndTime : false,
                 showRemainingAttendeeCapacity: false,
                 hideOrganizerWhenGroupEvent: false,
                 hideNumberOfParticipants: true
