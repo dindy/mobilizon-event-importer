@@ -255,7 +255,7 @@ export default {
         SelectInstance: {
             title: "Instance Mobilizon",
             alertTitle: "Quelle est l'URL de votre instance Mobilizon ?",
-            alertText: "C'est l'adresse web de la page d'accueil du site auquel vous souhaitez vous connecter. Par exemple https://mobilizon.fr ou https://keskonfait.fr.",
+            alertText: "C'est l'adresse web de la page d'accueil du site auquel vous souhaitez vous connecter. Par exemple https://mobilizon.fr ou https://keskonfai.fr.",
             label: "URL de l'instance Mobilizon",
             placeholder: "mobilizon.fr",
             emptyField: "Le champ est vide.",

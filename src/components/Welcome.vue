@@ -27,8 +27,8 @@ const next = () => {
         <div class="mt-5">OFF EVENTS</div>
       </template>
       <template v-slot:text>
-        <p class="text-caption mt-2 mb-2">{{ $ct('text1') }}</p>
-        <p class="text-caption">{{ $ct('text2') }}</p>
+        <p class="text-body-small mt-2 mb-2">{{ $ct('text1') }}</p>
+        <p class="text-body-small">{{ $ct('text2') }}</p>
       </template>
       <template v-slot:actions>
         <v-btn

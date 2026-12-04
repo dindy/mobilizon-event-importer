@@ -1,5 +1,5 @@
 <script setup>
-import { computed, watch, onMounted, ref } from 'vue'
+import { computed, watch, onMounted, onUnmounted, ref } from 'vue'
 import { useStore } from 'vuex'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -34,6 +34,14 @@ store.dispatch('setPageTitle', $ct('title'))
 
 onMounted(() => {
     store.dispatch('loadAutomation', route.params.id) 
+})
+
+onUnmounted(() => {
+    store.dispatch('cancelAutomationHistoryLoad')
+})
+
+watch(() => route.params.id, (newId) => {
+    if (newId) store.dispatch('loadAutomation', newId)
 })
 
 watch(actor, (newActor) => {
@@ -109,11 +117,11 @@ const loadMoreLogs = () => {
                     :key="event.id"
                 >
                     <template v-slot:default>
-                        <div class="text-subtitle-2">
+                        <div class="text-title-small">
                             {{ (new Date(event.eventDate)).toLocaleString() }}
                         </div>
                         <div>
-                            <span class="text-body-1">{{ event.type == 'created' ? $ct('created') : $ct('updated') }} <a target="_blank" :href="getMbzEventUrl(event.mbzUid)">{{ event.title }}</a></span>
+                            <span class="text-body-large">{{ event.type == 'created' ? $ct('created') : $ct('updated') }} <a target="_blank" :href="getMbzEventUrl(event.mbzUid)">{{ event.title }}</a></span>
                         </div>
                     </template>
                 </v-list-item>
@@ -134,7 +142,7 @@ const loadMoreLogs = () => {
                     :key="log.id"
                 >
                     <template v-slot:default>
-                        <div class="text-subtitle-2">
+                        <div class="text-title-small">
                             <v-avatar
                                 :color="log.type"
                                 border="thin opacity-25"
@@ -145,7 +153,7 @@ const loadMoreLogs = () => {
                             {{ (new Date(log.createdAt)).toLocaleString() }}
                         </div>
                         <div>
-                            <span class="text-body-1">{{ log.message }}</span>
+                            <span class="text-body-large">{{ log.message }}</span>
                         </div>
                     </template>
                 </v-list-item>

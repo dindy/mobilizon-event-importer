@@ -252,7 +252,7 @@ export default {
         SelectInstance: {
             title: "Mobilizon Instance",
             alertTitle: "What is your Mobilizon instance URL?",
-            alertText: "This is the web address of the home page of the site you want to log in to. For example https://mobilizon.fr or https://keskonfait.fr.",
+            alertText: "This is the web address of the home page of the site you want to log in to. For example https://mobilizon.fr or https://keskonfai.fr.",
             label: "Mobilizon instance URL",
             placeholder: "mobilizon.fr",
             emptyField: "The field is empty.",

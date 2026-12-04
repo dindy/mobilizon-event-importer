@@ -440,23 +440,27 @@ export default {
     async fetchAutomationEvents({ state, commit, dispatch }, automationId) {
         console.log(`Action - Fetching automation events`, automationId)    
         commit('setIsFetchingAutomationEvents', true)
+        let aborted = false
         try {
             const events = await mobilizonApi.getAutomationEvents(automationId)
             commit('setAutomationEvents', events.data)
         // Handles Abort Exception
         } catch (error) {
-            if ( ! (error instanceof DOMException) ) {
+            if (error.name === 'AbortError') {
+                aborted = true
+            } else if ( ! (error instanceof DOMException) ) {
                 dispatch('createErrorFromText', messageTranslate('fetch_automation_history_error', { error: error && error.message ? error.message : String(error) }))
             } else {
                 console.log(error.message);
             }
         } finally {
-            commit('setIsFetchingAutomationEvents', false)
+            if (!aborted) commit('setIsFetchingAutomationEvents', false)
         }
     },
     async fetchAutomationLogs({ state, commit, dispatch }, { automationId, page = 1, pageSize = 250 }) {
         console.log(`Action - Fetching automation logs`, automationId, page, pageSize)    
         commit('setIsFetchingAutomationLogs', true)
+        let aborted = false
         try {
             const response = await mobilizonApi.getAutomationLogs(automationId, page, pageSize)
             commit('setAutomationLogs', {
@@ -467,14 +471,21 @@ export default {
             })
         // Handles Abort Exception
         } catch (error) {
-            if ( ! (error instanceof DOMException) ) {
+            if (error.name === 'AbortError') {
+                aborted = true
+            } else if ( ! (error instanceof DOMException) ) {
                 dispatch('createErrorFromText', messageTranslate('fetch_automation_history_error', { error: error && error.message ? error.message : String(error) }))
             } else {
                 console.log(error.message);
             }
         } finally {
-            commit('setIsFetchingAutomationLogs', false)
+            if (!aborted) commit('setIsFetchingAutomationLogs', false)
         }
+    },
+    cancelAutomationHistoryLoad({ commit }) {
+        mobilizonApi.abortAutomationHistoryRequests()
+        commit('setIsFetchingAutomationEvents', false)
+        commit('setIsFetchingAutomationLogs', false)
     },
     async loadAutomation({ commit, dispatch }, automationId) {
         console.log(`Action - Loading automation`, automationId)
