@@ -143,7 +143,7 @@ const submit = async () => {
             :closable="true"
         ></v-alert> 
         
-        <h1 class="text-subtitle-2">{{ $ct('banner') }}</h1>
+        <h1 class="text-title-small">{{ $ct('banner') }}</h1>
         
         <v-alert
             v-if="!getSelectedBanner()"
@@ -161,7 +161,7 @@ const submit = async () => {
             @set-selected-image-index="setSelectedBanner"
         />        
 
-        <h1 class="text-subtitle-2">{{ $ct('logo') }}</h1>
+        <h1 class="text-title-small">{{ $ct('logo') }}</h1>
 
         <v-alert
             v-if="!getSelectedLogo()"
@@ -179,19 +179,19 @@ const submit = async () => {
             @set-selected-image-index="setSelectedLogo"
         />  
 
-        <h1 class="text-subtitle-2">{{ $ct('nameSection') }}</h1>
+        <h1 class="text-title-small">{{ $ct('nameSection') }}</h1>
 
         <v-text-field :rules="[rules.notEmpty, rules.nameLength]" class="required" :label="$ct('name_label')" required id="name" v-model="group.name"/>    
         
         <v-text-field :rules="[rules.notEmpty, rules.federatedName]" class="required" :label="$ct('federatedName_label')" required id="federatedName" v-model="group.federatedName" :suffix="getInstanceHostname()" />   
 
-        <h1 class="text-subtitle-2">{{ $ct('description') }}</h1>
+        <h1 class="text-title-small">{{ $ct('description') }}</h1>
         
         <div>
             <QuillEditor :upload-limit="uploadLimits.default" contentType="html" v-model:content="group.description" id="description" theme="snow" />
         </div>
         
-        <h1 class="text-subtitle-2">{{ $ct('location') }}</h1>
+        <h1 class="text-title-small">{{ $ct('location') }}</h1>
         
         <LocationSelect 
             :address="group.physicalAddress"

@@ -229,7 +229,7 @@ const useFoundAddress = (address) => {
             :closable="true"
         ></v-alert> 
 
-        <h1 class="text-subtitle-2 mb-3">{{ $ct('dateAndTimeStart') }}</h1>
+        <h1 class="text-title-small mb-3">{{ $ct('dateAndTimeStart') }}</h1>
         
         <v-row>
             <v-col cols="12" sm="6">
@@ -241,7 +241,7 @@ const useFoundAddress = (address) => {
         </v-row>
         <v-checkbox :label="$ct('showStartTime')" v-model="event.showStartTime" id="show-start-time"></v-checkbox>
         
-        <h1 class="text-subtitle-2 mb-3">{{ $ct('dateAndTimeEnd') }}</h1>
+        <h1 class="text-title-small mb-3">{{ $ct('dateAndTimeEnd') }}</h1>
 
         <v-checkbox :label="$ct('hasEndDate')" v-model="event.hasEndDate" id="has-end-date"></v-checkbox>
 
@@ -257,7 +257,7 @@ const useFoundAddress = (address) => {
             <v-checkbox :label="$ct('showEndTime')" v-model="event.showEndTime" id="show-end-time"></v-checkbox>
         </div>
 
-        <h1 class="text-subtitle-2 mb-3">{{ $ct('headerImage') }}</h1>
+        <h1 class="text-title-small mb-3">{{ $ct('headerImage') }}</h1>
 
         <v-alert
             v-if="!getSelectedBanner()"
@@ -275,7 +275,7 @@ const useFoundAddress = (address) => {
             @set-selected-image-index="setSelectedBanner"
         />
 
-        <h1 class="text-subtitle-2 mt-5 mb-3">{{ $ct('description') }}</h1>
+        <h1 class="text-title-small mt-5 mb-3">{{ $ct('description') }}</h1>
 
         <v-text-field :rules="[rules.notEmpty, rules.titleLength]" class="required" :label="$ct('title_label')" required id="title" v-model="event.title"/>        
         
@@ -296,7 +296,7 @@ const useFoundAddress = (address) => {
         >
         </v-autocomplete>
         
-        <h1 class="text-subtitle-2 mt-3 mb-3">{{ $ct('location') }}</h1>
+        <h1 class="text-title-small mt-3 mb-3">{{ $ct('location') }}</h1>
 
         <LocationSelect 
             :address="event.physicalAddress"

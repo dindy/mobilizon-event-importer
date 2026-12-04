@@ -95,7 +95,7 @@ const validateMapLocation = () => emit('validate', {
                     :canUpdateCoords="true"
                 />         
             </div>              
-            <div class="map-select-caption text-caption font-italic">{{ $ct('mapCaption') }}</div>       
+            <div class="map-select-caption text-body-small font-italic">{{ $ct('mapCaption') }}</div>       
             <v-btn color="" prepend-icon="mdi-close" @click="toggleShow">{{ $ct('cancel') }}</v-btn>            
             <v-btn class="" @click="validateMapLocation" prepend-icon="mdi-check" color="success">{{ $ct('validate') }}</v-btn>
         </div>
