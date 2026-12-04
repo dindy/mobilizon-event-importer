@@ -1,5 +1,5 @@
 <script setup>
-import { computed, watch, onMounted, ref } from 'vue'
+import { computed, watch, onMounted, onUnmounted, ref } from 'vue'
 import { useStore } from 'vuex'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -34,6 +34,14 @@ store.dispatch('setPageTitle', $ct('title'))
 
 onMounted(() => {
     store.dispatch('loadAutomation', route.params.id) 
+})
+
+onUnmounted(() => {
+    store.dispatch('cancelAutomationHistoryLoad')
+})
+
+watch(() => route.params.id, (newId) => {
+    if (newId) store.dispatch('loadAutomation', newId)
 })
 
 watch(actor, (newActor) => {

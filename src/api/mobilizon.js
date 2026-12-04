@@ -890,6 +890,12 @@ export class MobilizonApi {
         return (await this.handleProxyResponse(response))
     }
 
+    abortAutomationHistoryRequests()
+    {
+        if (this.getAutomationEventsController) this.getAutomationEventsController.abort()
+        if (this.getAutomationLogsController) this.getAutomationLogsController.abort()
+    }
+
     async getAutomationEvents(automationId)
     {
         if (this.getAutomationEventsController) this.getAutomationEventsController.abort()
